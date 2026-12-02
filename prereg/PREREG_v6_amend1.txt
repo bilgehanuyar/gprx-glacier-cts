@@ -1,0 +1,11 @@
+GPRX PREREG v6 — Amendment 1 — written 2026-11-30, BEFORE any v6 cross-frequency result exists (CNN v6 run is still
+converting data; no v6 xfreq code has run).
+New audit finding F10: five glaciers (dronbreen, edvardbreen, slakbreen, etonbreen, ragna_mariebreen) contain profiles at
+more than one antenna frequency. All earlier cross-frequency experiments (Gate 2 H3, Phase 3 P2, PREREG v4 A2, v5 B2)
+split TRACES by frequency, so these glaciers appeared in both training and test sets. Those cross-frequency results are
+therefore NOT glacier-disjoint and are withdrawn as evidence. Leave-one-glacier-out results are unaffected.
+Corrected cross-frequency design (v6, all models): glacier-disjoint. Train on the 7 glaciers surveyed only at 25 MHz,
+test on the 11 glaciers surveyed only at 100 MHz, and the reverse. Mixed-frequency glaciers are excluded from both sides.
+Decision rule D4 unchanged (CNN vs M_fz under N_I; report N_T separately). Also corrected: the manuscript must not state
+"8 glaciers at 25 MHz, 1 at 50 MHz, 14 at 100 MHz"; the correct description is 7 single-frequency 25 MHz glaciers,
+11 single-frequency 100 MHz glaciers and 5 mixed-frequency glaciers (50 MHz only within Dronbreen).

@@ -1,0 +1,21 @@
+GPRX PREREG v2 — Phase 3 robustness — written 2026-11-26 01:42 TRT, after Gate 2 and BEFORE any Phase 3 code was run.
+Gate 2 outcome (PREREG_v1): H1 pass (MAE 0.106 vs best baseline B2f 0.174, rel 0.61, CI<0, 3/3 seeds), H2 pass (AUROC 0.857 vs
+0.727, +0.131 CI>0), H4 pass (glacier-level Spearman 0.89-0.91), H5 pass (Spearman 0.40-0.41), H3 FAIL (25 MHz -> 50/100 MHz:
+M MAE 0.58 vs 0.185; 50/100 -> 25: tie). Only ~12% of traces fall within the consensus IQR (model is not human-level).
+Decision rule of v1 => GO to Phase 3. Phase 3 tests the two weaknesses a reviewer will raise first.
+
+P1 End-to-end (no oracle bed). Bed depth is predicted, then thermal regime is computed with the predicted thickness.
+   Bed pickers (leave-glacier-out, 23 folds, seeds 0-2):
+     Bb0 heuristic: depth (>=10 m) of maximum smoothed positive vertical gradient of log amplitude, then running median (21 traces)
+         along each profile.
+     Bb1 GBM cell classifier: candidate cells 10 m .. max depth; features = log-amplitude and scattering in +-5 m window,
+         vertical gradient, depth, antenna MHz; positive = within 1 m of consensus bed; 20 random negatives per trace + 5
+         negatives within 3-15 m of the bed; <= 1000 traces per glacier; pick argmax per trace; same running median.
+   Metrics: bed macro MAE (m), share of traces within 5 m; then temperate-fraction macro MAE of M and B2f re-computed with
+   the chosen picker's thickness (models retrained on consensus-thickness features, applied to predicted-thickness features).
+   P1 pass if: end-to-end MAE(M) <= 0.13 AND <= 0.8 x end-to-end MAE(B2f) (glacier bootstrap CI of the difference < 0).
+P2 Frequency standardisation (unsupervised, uses no target labels): z-score every scattering/amplitude bin per antenna
+   frequency using all traces of that frequency (target included, labels unused); retrain M ("M_fz"). Repeat H3.
+   P2 pass if 25 -> 50/100 MAE(M_fz) <= MAE(B2) of that direction (0.185) AND leave-glacier-out MAE(M_fz) <= 0.115.
+Interpretation: P1 fail -> results valid only with expert-picked bed (weakens the paper to Q3-level); P2 fail -> paper must
+state the model is instrument-specific (limitation, not a stop criterion).

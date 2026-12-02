@@ -1,0 +1,13 @@
+GPRX PREREG v5 — Phase 6 — written 2026-11-28 ~18:45 TRT, BEFORE any Phase 6 code was run. CNN2D frozen (cnn5_colab.py).
+Purpose: (i) close the open question from Phase 5 whether the CTS error is near human level only because of cold traces;
+(ii) add seeds to A2 (cross-frequency) and A3 (end-to-end).
+
+B1 (report-only, decisive for wording in the paper): LGO CNN2D seed 1; CTS-height absolute error (m) and human NMAD (m)
+    computed on TEMPERATE traces only (consensus temperate_frac >= 0.05), aggregated as per-glacier median then macro mean
+    over glaciers with >= 50 such traces; also trace-level mean of both. Wording rule fixed now: the paper may say
+    "comparable to inter-interpreter spread" only if the temperate-trace CNN error <= 1.5 x human NMAD (same aggregation);
+    otherwise it must say "X times the inter-interpreter spread".
+B2 Cross-frequency, seeds 1 and 2: same pass rule as PREREG_v4 A2 (CNN <= M_fz of that seed: 25->50/100 0.1456/0.1445;
+    50/100->25 0.1485/0.1421). Overall A2 claim holds if passed in >= 2 of 3 seeds per direction.
+B3 End-to-end, seed 1 (Bb1 bed seed 0 as in Phase 5): pass if CNN e2e <= 0.8 x B2f e2e (0.180) and <= M e2e (0.112).
+Compute: Colab (T4/L4). Results printed to notebook cell output (persistent).

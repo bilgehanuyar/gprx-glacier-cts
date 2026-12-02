@@ -1,0 +1,27 @@
+GPRX PREREG v1 — Gate 2 — written 2026-11-26 01:07 TRT, after Gate 1 (seed 0-2) and before any Gate 2 code was run.
+Gate 1 result (for context): M MAE 0.106 vs physics threshold B2 0.179 (rel 0.59), AUROC 0.86 vs 0.73, shuffle 0.266 (= no-skill).
+Known weakness of Gate 1: B2 used one global threshold and tended to predict "all cold". Gate 2 therefore adds stronger baselines.
+
+Data/unit/labels/grouping unchanged from GATE1_CRITERIA.txt (23 glaciers; 2 embargoed). Oracle consensus thickness for all methods.
+Frozen model M: HistGradientBoostingRegressor(max_iter=300, lr=0.05, max_leaf_nodes=15, min_samples_leaf=50, l2=1.0),
+   features = thickness, antenna MHz, 20 relative-depth bins of normalised scattering + 20 of log amplitude; training capped
+   at 2000 traces per glacier. No hyperparameter changes after this point.
+Baselines (all tuned only on training glaciers in each fold)
+   B0 training-glacier mean; B1 thickness+frequency GBM;
+   B2 global scattering threshold (Gate 1);
+   B2f scattering threshold with antenna-frequency-specific threshold AND tuned vertical smoothing window (5/10/20 m);
+   B3 ridge regression (standardised, alpha tuned by inner glacier-grouped CV from {0.1,1,10,100}) on the SAME features as M
+      (tests whether a simple linear model explains the result).
+Ablation (report only): M_scat (scattering bins only), M_amp (amplitude bins only).
+Seeds 0,1,2. Glacier-level bootstrap (1000) for CIs. Macro averages over glaciers.
+
+Hypotheses / decision
+ H1 (primary) MAE(M) <= 0.8 x min MAE over {B0,B1,B2,B2f,B3}, with CI of MAE(M)-MAE(best) < 0, in all 3 seeds.
+ H2 macro AUROC of temperate presence (frac >= 0.05): M >= best baseline + 0.05 with CI excluding 0.
+ H3 cross-frequency transfer: (a) train 25 MHz glaciers -> test 50/100 MHz glaciers; (b) reverse. M beats best of {B2f,B3}
+    in MAE with CI excluding 0 in BOTH directions.
+ H4 glacier-level: Spearman(mean predicted frac, mean consensus frac) >= 0.8 across 23 glaciers.
+ H5 uncertainty: quantile GBMs (q=0.25, 0.75; same features/hyperparameters) -> predicted IQR width; Spearman with human
+    inter-interpreter spread (temperate_user_nmad / thickness) >= 0.3 over all held-out traces.
+ Report only: share of traces where |M - consensus| <= consensus total IQR half-width.
+ Phase-3 (paper-level work) GO if H1 AND H2 AND (H3 or H5). If H1 or H2 fails -> NO-GO. If only H1, H2 pass -> "Q3-level" note.

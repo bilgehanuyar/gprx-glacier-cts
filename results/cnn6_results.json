@@ -1,0 +1,171 @@
+{
+ "lgo_NI_K8_s0": {
+  "macro_mae": 0.06112527194512718,
+  "macro_auroc": 0.9214470361831946,
+  "cts_err_m": 1.468597905895352,
+  "human_nmad_m": 1.8813172640834164,
+  "temp_cts_err_m": 8.099579145309738,
+  "temp_human_nmad_m": 4.768575158928036,
+  "glacier_spearman": 0.9249011857707511,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.0756,
+   "austfonna": 0.1484,
+   "bergmesterbreen": 0.0657,
+   "dronbreen": 0.033,
+   "edvardbreen": 0.064,
+   "elfenbeinbreen": 0.1667,
+   "etonbreen": 0.0262,
+   "filantropbreen": 0.0898,
+   "fimbulisen": 0.0813,
+   "finsterwalderbreen": 0.0565,
+   "jinnbreen": 0.0165,
+   "kroppbreen": 0.0464,
+   "lofthusbreen": 0.0137,
+   "moysalbreen": 0.0233,
+   "ragna_mariebreen": 0.0439,
+   "rugaasfonna": 0.0602,
+   "scott_turnerbreen": 0.0894,
+   "slakbreen": 0.0654,
+   "svellnosbreen": 0.036,
+   "vallakrabreen": 0.1127,
+   "von_postbreen": 0.0843,
+   "winsnesbreen": 0.0069
+  },
+  "minutes": 97.0
+ },
+ "lgo_NI_K8_s1": {
+  "macro_mae": 0.06237292979747659,
+  "macro_auroc": 0.9078342079571844,
+  "cts_err_m": 1.9478678107274865,
+  "temp_cts_err_m": 8.056245644437896,
+  "temp_human_nmad_m": 4.768575158928036,
+  "glacier_spearman": 0.9110671936758895,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.0841,
+   "austfonna": 0.1297,
+   "bergmesterbreen": 0.0504,
+   "dronbreen": 0.0473,
+   "edvardbreen": 0.0554,
+   "elfenbeinbreen": 0.1704,
+   "etonbreen": 0.0377,
+   "filantropbreen": 0.0859,
+   "fimbulisen": 0.14,
+   "finsterwalderbreen": 0.0521,
+   "jinnbreen": 0.0188,
+   "kroppbreen": 0.0372,
+   "lofthusbreen": 0.0101,
+   "moysalbreen": 0.0254,
+   "ragna_mariebreen": 0.0512,
+   "rugaasfonna": 0.0457,
+   "scott_turnerbreen": 0.0698,
+   "slakbreen": 0.0681,
+   "svellnosbreen": 0.0596,
+   "vallakrabreen": 0.1364,
+   "von_postbreen": 0.0566,
+   "winsnesbreen": 0.0028
+  },
+  "minutes": 95.4
+ },
+ "lgo_NI_K8_s2": {
+  "macro_mae": 0.06617491348269895,
+  "macro_auroc": 0.8997184089894642,
+  "cts_err_m": 2.0483503115542625,
+  "temp_cts_err_m": 7.9654850484623,
+  "temp_human_nmad_m": 4.768575158928036,
+  "glacier_spearman": 0.9130434782608695,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.0986,
+   "austfonna": 0.1274,
+   "bergmesterbreen": 0.0796,
+   "dronbreen": 0.0359,
+   "edvardbreen": 0.0674,
+   "elfenbeinbreen": 0.2237,
+   "etonbreen": 0.0337,
+   "filantropbreen": 0.0913,
+   "fimbulisen": 0.0615,
+   "finsterwalderbreen": 0.0662,
+   "jinnbreen": 0.0167,
+   "kroppbreen": 0.0423,
+   "lofthusbreen": 0.0059,
+   "moysalbreen": 0.0198,
+   "ragna_mariebreen": 0.0338,
+   "rugaasfonna": 0.0441,
+   "scott_turnerbreen": 0.1281,
+   "slakbreen": 0.0697,
+   "svellnosbreen": 0.0501,
+   "vallakrabreen": 0.1338,
+   "von_postbreen": 0.0907,
+   "winsnesbreen": 0.0019
+  },
+  "minutes": 95.4
+ },
+ "lgo_NT_K8_s0": {
+  "macro_mae": 0.07085490733315289,
+  "macro_auroc": 0.8965126254507928,
+  "cts_err_m": 2.5536152875570166,
+  "temp_cts_err_m": 10.446972800930904,
+  "glacier_spearman": 0.9041501976284586,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.1204,
+   "austfonna": 0.1721,
+   "bergmesterbreen": 0.0671,
+   "dronbreen": 0.0556,
+   "edvardbreen": 0.1041,
+   "elfenbeinbreen": 0.1455,
+   "etonbreen": 0.0559,
+   "filantropbreen": 0.0906,
+   "fimbulisen": 0.0518,
+   "finsterwalderbreen": 0.0837,
+   "jinnbreen": 0.0162,
+   "kroppbreen": 0.0474,
+   "lofthusbreen": 0.035,
+   "moysalbreen": 0.017,
+   "ragna_mariebreen": 0.0467,
+   "rugaasfonna": 0.0719,
+   "scott_turnerbreen": 0.0731,
+   "slakbreen": 0.1621,
+   "svellnosbreen": 0.0406,
+   "vallakrabreen": 0.1108,
+   "von_postbreen": 0.0592,
+   "winsnesbreen": 0.0028
+  },
+  "minutes": 95.4
+ },
+ "xfreq_NI_K8_s0": {
+  "25->100": {
+   "macro_mae": 0.21326131902446444,
+   "macro_auroc": 0.2762633944787245,
+   "temp_cts_err_m": 36.08,
+   "glacier_spearman": -0.336
+  },
+  "100->25": {
+   "macro_mae": 0.21512949927332187,
+   "macro_auroc": 0.5481135675552585,
+   "temp_cts_err_m": 65.45,
+   "glacier_spearman": -0.429
+  }
+ },
+ "xfreq_NT_K8_s0": {
+  "25->100": {
+   "macro_mae": 0.14492516017870025,
+   "macro_auroc": 0.7286908513024989,
+   "temp_cts_err_m": 27.47,
+   "glacier_spearman": 0.709
+  },
+  "100->25": {
+   "macro_mae": 0.30046351222359485,
+   "macro_auroc": 0.6609492520374493,
+   "temp_cts_err_m": 41.77,
+   "glacier_spearman": -0.071
+  }
+ },
+ "bed": {
+  "mae": 8.278,
+  "med": 1.219
+ },
+ "source": "Colab Untitled12 cell-3 output (v6 run started 2026-11-30 01:22 UTC), transcribed 2026-11-30; per-trace predictions as PRED6 lines in that cell output"
+}

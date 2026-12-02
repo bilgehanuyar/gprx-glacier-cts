@@ -1,0 +1,16 @@
+GPRX PREREG v4 — Phase 5 (CNN2D robustness) — written 2026-11-28 ~10:25 TRT, BEFORE any Phase 5 code was run.
+Context: CNN2D (PREREG_v3 A) became main model: LGO macro MAE 0.057/0.064/0.063 (seeds 0-2) vs M2s 0.092.
+Model, input and training settings of CNN2D are frozen (code/gpr/cnn_colab.py). Compute: Colab L4 (or T4), seed 0 only for
+Phase 5 because of GPU cost (stated as a limitation). All outputs are printed into the notebook cell output (persistent).
+
+A1 (report-only + sanity) LGO re-run of CNN2D seed 0 with per-trace predictions kept; compute:
+   macro MAE (sanity: |MAE - 0.0569| <= 0.008, otherwise report non-reproducibility), macro AUROC of temperate presence
+   (frac >= 0.05), CTS-height absolute error in metres (|pred - y| x thickness; per-glacier median, macro mean) vs human
+   inter-interpreter NMAD (same aggregation), share of traces within the consensus total IQR, glacier-level Spearman.
+   Comparators from Gate 2 / Phase 3 (seed 0): M AUROC 0.858, M CTS error 7.8 m, B2f 12.6 m, humans 1.9 m, inIQR 11.8 %.
+A2 Cross-frequency transfer (frequency-standardised inputs as before): train on 25 MHz glaciers -> test 50/100 MHz glaciers,
+   and reverse. Pass if CNN2D macro MAE <= M_fz in both directions (M_fz seed 0: 0.1425 and 0.1513).
+A3 End-to-end: test glaciers use thickness from the Phase 3 GBM bed picker (Bb1, seed 0, recomputed in Colab with identical
+   code phase3_gpr.py); training uses consensus thickness. Pass if CNN2D e2e macro MAE <= 0.8 x B2f e2e (0.178) AND
+   <= GBM M e2e (0.111).
+No changes to architecture, epochs or thresholds after seeing any Phase 5 result.

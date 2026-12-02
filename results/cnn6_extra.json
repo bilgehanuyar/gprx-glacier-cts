@@ -1,0 +1,73 @@
+{
+ "lgo_NI_K0_s0": {
+  "macro_mae": 0.06870317079755947,
+  "macro_auroc": 0.8968559160570759,
+  "cts_err_m": 1.8533854343110205,
+  "temp_cts_err_m": 10.171679471556462,
+  "glacier_spearman": 0.9298418972332017,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.0933,
+   "austfonna": 0.1275,
+   "bergmesterbreen": 0.0697,
+   "dronbreen": 0.0395,
+   "edvardbreen": 0.1078,
+   "elfenbeinbreen": 0.1999,
+   "etonbreen": 0.0378,
+   "filantropbreen": 0.0913,
+   "fimbulisen": 0.0708,
+   "finsterwalderbreen": 0.0786,
+   "jinnbreen": 0.0218,
+   "kroppbreen": 0.0537,
+   "lofthusbreen": 0.0127,
+   "moysalbreen": 0.0355,
+   "ragna_mariebreen": 0.0486,
+   "rugaasfonna": 0.0541,
+   "scott_turnerbreen": 0.0785,
+   "slakbreen": 0.0848,
+   "svellnosbreen": 0.036,
+   "vallakrabreen": 0.1306,
+   "von_postbreen": 0.1033,
+   "winsnesbreen": 0.0045
+  },
+  "minutes": 116.0
+ },
+ "e2e_NI_K8_s0": {
+  "macro_mae": 0.06381961145193724,
+  "macro_auroc": 0.9181429878611863,
+  "cts_err_m": 1.8053321480966584,
+  "temp_cts_err_m": 10.694904413657028,
+  "glacier_spearman": 0.9150197628458498,
+  "per_glacier_mae": {
+   "amenfonna": 0.0,
+   "antoniabreen": 0.0588,
+   "austfonna": 0.1301,
+   "bergmesterbreen": 0.0383,
+   "dronbreen": 0.0445,
+   "edvardbreen": 0.0877,
+   "elfenbeinbreen": 0.1741,
+   "etonbreen": 0.0333,
+   "filantropbreen": 0.1183,
+   "fimbulisen": 0.0414,
+   "finsterwalderbreen": 0.0859,
+   "jinnbreen": 0.0172,
+   "kroppbreen": 0.0494,
+   "lofthusbreen": 0.0249,
+   "moysalbreen": 0.0401,
+   "ragna_mariebreen": 0.0532,
+   "rugaasfonna": 0.0606,
+   "scott_turnerbreen": 0.0744,
+   "slakbreen": 0.1022,
+   "svellnosbreen": 0.0304,
+   "vallakrabreen": 0.1212,
+   "von_postbreen": 0.0744,
+   "winsnesbreen": 0.0075
+  },
+  "minutes": 146.1
+ },
+ "bed_rerun": {
+  "mae": 8.278,
+  "med": 1.219
+ },
+ "source": "Colab Untitled12 cell 2 output, run_p9 started 2026-12-01 ~19:45 UTC, ALLDONE 00:07 UTC; PRED6 lines in that cell; copies in Drive GPRX_v6_results if mounted"
+}

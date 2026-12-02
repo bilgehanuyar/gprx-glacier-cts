@@ -1,0 +1,1 @@
+Note 01:57: P1 bed-GBM inference changed to batched prediction on every 2nd cell (1 m step) for runtime; no change to model/criteria.

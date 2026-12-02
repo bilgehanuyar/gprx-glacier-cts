@@ -1,0 +1,74 @@
+{
+ "s0_CNN-M2s_I": {
+  "diff": -0.0306,
+  "ci": [
+   -0.0453,
+   -0.0159
+  ],
+  "cnn_better_glaciers": "22/23"
+ },
+ "s0_CNN-ctx_I": {
+  "diff": -0.0213,
+  "ci": [
+   -0.0321,
+   -0.0106
+  ],
+  "cnn_better_glaciers": "19/23"
+ },
+ "s0_CNN-Mfz_I": {
+  "diff": -0.0407,
+  "ci": [
+   -0.0537,
+   -0.0264
+  ],
+  "cnn_better_glaciers": "22/23"
+ },
+ "s1_CNN-M2s_I": {
+  "diff": -0.0297,
+  "ci": [
+   -0.0447,
+   -0.0151
+  ],
+  "cnn_better_glaciers": "20/23"
+ },
+ "s1_CNN-ctx_I": {
+  "diff": -0.018,
+  "ci": [
+   -0.0283,
+   -0.0089
+  ],
+  "cnn_better_glaciers": "20/23"
+ },
+ "s1_CNN-Mfz_I": {
+  "diff": -0.0403,
+  "ci": [
+   -0.0558,
+   -0.0251
+  ],
+  "cnn_better_glaciers": "20/23"
+ },
+ "s2_CNN-M2s_I": {
+  "diff": -0.0256,
+  "ci": [
+   -0.0375,
+   -0.0129
+  ],
+  "cnn_better_glaciers": "19/23"
+ },
+ "s2_CNN-ctx_I": {
+  "diff": -0.0156,
+  "ci": [
+   -0.0264,
+   -0.0053
+  ],
+  "cnn_better_glaciers": "18/23"
+ },
+ "s2_CNN-Mfz_I": {
+  "diff": -0.036,
+  "ci": [
+   -0.049,
+   -0.0212
+  ],
+  "cnn_better_glaciers": "21/23"
+ }
+}

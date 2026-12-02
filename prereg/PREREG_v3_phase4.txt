@@ -1,0 +1,23 @@
+GPRX PREREG v3 — Phase 4 — written 2026-11-26 ~03:00 TRT, BEFORE any Phase 4 code was run. Open data only (user decision:
+no access-request datasets). Data: Mannerfelt et al. 2026 (Zenodo 23101577) + Goybet & Mannerfelt 2026 Scott Turnerbreen
+(Zenodo 23387491, CC BY) + Delf & Bingham Von Postbreen 2018 (Zenodo 5784712, CC BY; later step).
+
+A. Deep-learning comparison (Colab GPU; reviewers will ask "why not a CNN"; competitor Letamendia 2026 uses a CNN)
+   Input: per labelled trace a 2-channel patch (normalised scattering, log amplitude), depth resampled to 128 points over
+   [0, consensus thickness], +-8 neighbouring labelled traces of the same profile (17 columns); channels z-scored per antenna
+   frequency (as M_fz, Phase 3 P2). Scalars thickness and MHz appended before the head.
+   Net "CNN2D": 4 conv blocks (32-64-128-128, 3x3, BN, ReLU, maxpool depth), global pooling, MLP, sigmoid output; MAE loss;
+   AdamW lr 1e-3, 15 epochs, batch 256, <= 2000 traces per training glacier per epoch; no tuning on test glaciers.
+   Evaluation: leave-glacier-out (23 folds), seeds 0,1,2, macro MAE over glaciers, glacier bootstrap CI.
+   Comparator: M_fz (frozen GBM, Phase 3 P2; LGO MAE 0.102).
+   Decision (model choice only, not GO/NO-GO): CNN2D becomes the main model if MAE <= M_fz - 0.01 with CI of the difference
+   < 0 in all 3 seeds; otherwise GBM stays main and the paper reports that the CNN gives no gain (a result, not a failure).
+B. External bed test (independent 2026 acquisition, eastern tributary not in training labels): Scott Turnerbreen 2026,
+   100 MHz, bed picked by E. S. Mannerfelt. Bed picker Bb1 (Phase 3) trained on all 23 glaciers; metric MAE/median (m), share
+   within 5 m, vs heuristic Bb0. Report only; pass mark (for the paper claim "bed picker transfers") = median <= 2 m and
+   within5 >= 0.7.
+C. Cold-glacier bias (descriptive finding of Phase 3): two-stage model "M2s" = GBM classifier P(temperate present) x GBM
+   regressor of fraction trained on temperate-present traces; frequency-standardised features; LGO, seeds 0-2.
+   Adopt only if macro MAE <= M_fz - 0.005 AND mean prediction on the 8 consensus-cold glaciers (mean frac < 0.05) is lower
+   than M_fz's. Otherwise keep M_fz.
+Time rule: any single Colab run expected > 30 min GPU -> ask the user first.

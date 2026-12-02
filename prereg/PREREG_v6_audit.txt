@@ -1,0 +1,42 @@
+GPRX PREREG v6 — audit-driven re-evaluation — written 2026-11-30, BEFORE any v6 code was run.
+Status of earlier "pre-registrations": these are internal, author-generated text files whose SHA-256 hashes were recorded
+locally (no external registry or third-party timestamp). They document the order of decisions; they are not an
+independent registration and must not be described as one.
+
+AUDIT FINDINGS that motivate v6
+F1 Transductive normalization: CNN2D (cnn_colab.py, cnn5_colab.py) and the GBM variants M_fz / M2s (phase3_gpr.py P2,
+   phase4_bc.py C, cmp_cnn.py) z-standardized features per antenna frequency using ALL traces of that frequency,
+   including the held-out test glacier. No labels were used, but test-glacier input statistics entered the scaling.
+   Gate-2 models M, B0-B3 (raw features, per-trace normalization) are not affected.
+F2 Neighbor eligibility: CNN patches took the +-8 neighbors from the list of traces that passed the TARGET filters
+   (finite temperate_frac, thickness >= 15 m). Label availability therefore influenced which traces formed the input
+   context. (Neighbors are always from the same profile/glacier, so there is no cross-glacier leakage.)
+F3 Oracle thickness (consensus bed) is used to scale depth for the target trace and its neighbors in the main
+   setting; this is a declared design choice, tested separately end-to-end.
+
+PROTOCOLS
+ N_old  (previous) pooled per-frequency statistics incl. test glacier — reported for reference only.
+ N_I    inductive: per fold, per-frequency mean/std from TRAINING glaciers only; if the test frequency is absent from
+        training (e.g. Dronbreen, the only 50 MHz glacier, or cross-frequency transfer), pooled training statistics.
+ N_T    per-survey self-normalization: every glacier (train and test alike) standardized with its own label-free
+        statistics; corresponds to normalizing a new survey with its own radar data at deployment.
+ Statistics are computed on the centre column of each patch (one value set per trace), channel-wise.
+ Neighbor eligibility (all v6 CNN runs): all consensus points of the profile with finite thickness and valid radar,
+ independent of temperate_frac availability and of the 15 m target threshold; targets/evaluation set unchanged.
+
+RUNS
+ CPU: M_fz and M2s under N_I and N_T, seeds 0-2; GBM-ctx (M2s features + mean of the +-8 neighbors' 40 bin features,
+      84 features, N_I), seeds 0-2.
+ GPU (Colab): CNN2D frozen architecture under N_I seeds 0,1,2 (PRIMARY); N_T seed 0; CNN K=0 (single trace, no
+      lateral context, N_I) seed 0; cross-frequency under N_I and N_T seed 0 (7 min each); end-to-end under N_I seed 0
+      if compute allows. Per-trace predictions printed to the notebook output.
+
+DECISION RULES (fixed now)
+ D1 The manuscript may claim "CNN outperforms gradient boosting" only if CNN(N_I) MAE < M2s(N_I) MAE with the
+    glacier-bootstrap 95% CI of the paired difference excluding 0 in >= 2 of 3 seeds. Otherwise the claim is withdrawn.
+ D2 N_I is the primary protocol in the manuscript whatever its numbers; N_old is reported as superseded, and the
+    change N_old -> N_I is tabulated for every model.
+ D3 If GBM-ctx(N_I) is not worse than CNN(N_I) (CI of difference includes 0 or favours GBM-ctx in >= 2 of 3 seeds),
+    the manuscript must attribute the gain to lateral context rather than to deep learning per se.
+ D4 Cross-frequency claims use N_I; N_T results are labelled "test-time self-normalization (label-free)".
+ D5 Context ablation (K=0) is report-only.

@@ -1,0 +1,23 @@
+GPRX Gate 1 criteria — written 2026-11-26 ~00:35 TRT, BEFORE any model/baseline evaluation.
+Data: Mannerfelt et al. 2026 (JoG, doi 10.1017/jog.2026.10221), Zenodo 23101577, CC BY 4.0. 25 Svalbard glaciers, 25/50/100 MHz GPR,
+      crowd-sourced consensus (median of ~11 interpreters) of glacier thickness and CTS height (temperate-ice thickness above bed).
+Unit: labelled trace. Grouping: glacier (leave-glacier-out CV, all 25 glaciers as folds). Metrics macro-averaged over glaciers.
+Task T1 (primary): per-trace temperate-ice fraction of the ice column (temperate_frac, 0..1), with the consensus bed given (oracle
+      thickness for all methods, so T1 isolates thermal-regime mapping).
+   T1b: temperate presence = consensus temperate_frac >= 0.05 (AUROC, MCC).
+Inputs: depth profiles of log|A| and log horizontal-high-pass energy (scattering proxy), 0.5 m grid, plus antenna frequency.
+Baselines
+   B0  training-glacier mean temperate_frac (no radar)
+   B1  thickness-only GBM (deeper glaciers more often polythermal)
+   B2  physics/scattering threshold (Gusmeroli et al. 2010 style): normalised scattering energy above a threshold (tuned on
+       training glaciers) marks temperate ice; temperate_frac = contiguous temperate thickness above bed / thickness
+Model
+   M   HistGradientBoosting on relative-depth-binned (20 bins of the column) scattering and amplitude summaries + antenna + thickness
+Controls: label shuffle (M must drop to ~B0); seeds 0,1,2; glacier-level bootstrap 95% CI (1000).
+GO to Gate 2 only if ALL:
+   G1 MAE(M) <= 0.8 x min(MAE(B0),MAE(B1),MAE(B2)), macro over glaciers, glacier-bootstrap CI of the difference excluding 0.
+   G2 macro AUROC(M) for T1b >= 0.85 and >= AUROC(B2) + 0.05 (glaciers with both classes).
+   G3 Shuffle control behaves (MAE >= MAE(B0) - 0.01).
+Otherwise NO-GO. No change of task, label threshold or model family afterwards.
+Planned, if GO: external test on an independent team/instrument (Letamendia et al. 2026 dataset, Zenodo 21134524, 20-25 MHz VIRL;
+glaciers overlapping with Mannerfelt excluded) and calibration of predicted uncertainty against inter-interpreter spread.
